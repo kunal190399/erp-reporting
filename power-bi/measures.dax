@@ -1,0 +1,37 @@
+-- Create each measure separately. Store the cost measures in fact_cost.
+
+Budget = DIVIDE(SUM(fact_cost[budget_cents]), 100)
+
+Actual Spend = DIVIDE(SUM(fact_cost[actual_cents]), 100)
+
+Cost Variance = [Actual Spend] - [Budget]
+
+Cost Variance % = DIVIDE([Cost Variance], [Budget])
+
+Projects Over Budget =
+COUNTROWS(
+    FILTER(VALUES(dim_project[project_key]), CALCULATE([Cost Variance]) > 0)
+) + 0
+
+Projects With Costs = DISTINCTCOUNT(fact_cost[project_key])
+
+-- These measures use refresh_run as their home table.
+-- Show one selected run, or the latest run in the current selection.
+
+Latest Run = MAX(refresh_run[run_id])
+
+Latest Run Status =
+VAR RunID = [Latest Run]
+RETURN CALCULATE(SELECTEDVALUE(refresh_run[status]), refresh_run[run_id] = RunID)
+
+Latest Source Rows =
+VAR RunID = [Latest Run]
+RETURN CALCULATE(SUM(refresh_run[source_rows]), refresh_run[run_id] = RunID)
+
+Latest Accepted Rows =
+VAR RunID = [Latest Run]
+RETURN CALCULATE(SUM(refresh_run[accepted_rows]), refresh_run[run_id] = RunID)
+
+Latest Quarantined Rows =
+VAR RunID = [Latest Run]
+RETURN CALCULATE(SUM(refresh_run[rejected_rows]), refresh_run[run_id] = RunID)

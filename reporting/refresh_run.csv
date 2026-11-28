@@ -1,0 +1,4 @@
+run_id,started_utc,finished_utc,status,source_rows,accepted_rows,rejected_rows,fact_rows,detail
+3,2026-11-28T18:03:58+00:00,2026-11-28T18:03:58+00:00,Succeeded with exceptions,221,216,5,72,Accepted counts and amounts reconcile to the warehouse.
+2,2026-11-28T18:03:58+00:00,2026-11-28T18:03:58+00:00,Failed,,,,,[Errno 2] No such file or directory: 'missing-demo-input/job_planning_lines.csv'
+1,2026-11-28T18:01:44+00:00,2026-11-28T18:01:44+00:00,Succeeded with exceptions,221,216,5,72,Accepted counts and amounts reconcile to the warehouse.

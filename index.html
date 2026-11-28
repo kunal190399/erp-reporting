@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Cost Control · ERP Reporting</title><link rel="stylesheet" href="report.css"></head>
+<body>
+<header class="mast"><div><p>COMMERCIAL REPORTING</p><h1>Project cost control</h1></div><span>Synthetic ERP extracts · GBP</span></header>
+<main>
+<nav aria-label="Report views"><button data-view="cost" aria-pressed="true">Cost performance</button><button data-view="quality" aria-pressed="false">Refresh &amp; quality</button><button data-view="architecture" aria-pressed="false">Architecture</button></nav>
+<section id="cost">
+<div class="section-head"><div><h2>Budget vs actual</h2><p>Positive variance means spend is above budget.</p></div><div class="filters"><label>Project<select id="project"><option value="">All projects</option></select></label><label>Through period<select id="period"></select></label><label>Cost type<select id="category"><option value="">All costs</option></select></label></div></div>
+<div id="cost-kpis" class="kpis" aria-live="polite"></div>
+<div class="charts"><article><h3>Monthly spend</h3><div class="legend"><span>Budget</span><span>Actual</span></div><div id="trend"></div></article>
+<article><h3>Cost breakdown</h3><div id="breakdown"></div></article></div>
+<article class="detail"><h3>Project performance</h3><div id="project-table"></div></article>
+</section>
+<section id="quality" hidden><div class="section-head"><div><h2>Refresh &amp; data quality</h2><p>Trace rejected ERP rows to their source before correcting and re-running.</p></div><label>Refresh run<select id="run"></select></label></div>
+<div id="quality-kpis" class="kpis"></div><div class="quality-layout"><article><h3>Refresh history</h3><div id="run-table"></div><p id="run-detail"></p></article><article><h3>Quarantined entries</h3><div id="exceptions"></div></article></div></section>
+<section id="architecture" hidden><div class="section-head"><div><h2>ERP to reporting</h2><p>Source identifiers stay traceable from extract to exception queue.</p></div></div>
+<article><h3>Integration flow</h3><ol class="flow">
+<li><strong>ERP extracts</strong><span>Job planning lines, job ledger entries and master data</span></li>
+<li><strong>SQL staging</strong><span>Map source columns to shared keys and check validity</span></li>
+<li><strong>Cost star schema</strong><span>Reconcile accepted counts and amounts before committing</span></li>
+<li><strong>Reporting</strong><span>Cost KPIs, Power BI model setup and refresh monitoring</span></li>
+</ol><p class="branch">Failed row checks → exception queue with source row, entry ID and rule</p></article>
+<article class="detail"><h3>Dimensional model</h3><div class="star"><div><strong>dim_project</strong><span>Project, manager, sector</span></div><div><strong>dim_period</strong><span>Posting month</span></div><div><strong>dim_category</strong><span>Labour or material</span></div><div class="fact"><strong>fact_cost</strong><span>One row per project × month × category</span><span>Budget, actual and accepted entry counts</span></div></div><p>Each dimension filters the cost fact through a one-to-many relationship. Refresh and exception records use a separate run ID.</p></article></section>
+</main><script src="reporting/demo-data.js"></script><script src="report.js"></script></body></html>
